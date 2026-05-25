@@ -11,8 +11,7 @@ class Producto extends Model
  
     protected $table = 'productos';
     protected $primaryKey = 'id_producto';
-    protected $fillable = ['nombre', 'marca', 'precio', 'stock', 'id_categoria'];
- 
+    protected $fillable = ['nombre', 'marca', 'precio', 'stock', 'id_categoria', 'foto'];
     // Relación: Un producto pertenece a una categoría
     public function categoria()
     {
@@ -22,4 +21,12 @@ class Producto extends Model
             'id_categoria'
         );
     }
+
+    // Muestra la galeria de productos con fotos
+    public function galeria()
+    {
+        $productos = Producto::with('categoria')->get();
+        return view('productos.galeria', compact('productos'));
+    }
+
 }
